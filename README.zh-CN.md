@@ -9,8 +9,7 @@
 
 [![CI](https://github.com/EthyleneC2H4/CodeYX/actions/workflows/test.yml/badge.svg)](https://github.com/EthyleneC2H4/CodeYX/actions/workflows/test.yml)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-647%20passing-brightgreen.svg)](#运行测试)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](#-license)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Code style: ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](pyproject.toml)
 
 [English](README.md) · **简体中文**
@@ -19,12 +18,9 @@
 
 ---
 
-## 为什么是 CodeYX？
+## 从计划到代码
 
-大多数 AI 编程助手是托管服务，或是对专有技术栈的薄封装。
-CodeYX 是一个**从零实现、完全本地的 Agent 运行时**：ReAct 循环、工具调度器、
-权限引擎、上下文压缩器、记忆系统与多智能体编排全部直接构建在 `asyncio` 之上——
-没有框架锁定，每一层都可检视。
+下面是一段终端交互示例。先查看计划，再选择是否执行。
 
 ```text
 ❯ /plan 给 API 加上 JWT 认证
@@ -36,6 +32,10 @@ CodeYX 是一个**从零实现、完全本地的 Agent 运行时**：ReAct 循�
   ✻ 编辑 src/api/routes.py … ✓
   ✻ Bash: pytest tests/auth -q … 24 passed
 ```
+
+例如，让智能体修改 `src/api/routes.py`。在没有其他规则覆盖时，`default` 会在写入前询问，`plan` 允许查看文件并会拒绝直接修改该源文件。示例中选择执行后才开始写入。详见[权限模式](codeyx/permissions/modes.py)和[检查顺序](codeyx/permissions/checker.py)。
+
+CodeYX 用 Python 的 `asyncio` 实现工具调度、权限检查、上下文压缩和多智能体协作。
 
 ## ✨ 特性
 
@@ -113,7 +113,7 @@ worktree:
 ### 运行测试
 
 ```bash
-uv run pytest                    # 全量 —— 647 个测试
+uv run pytest
 uv run ruff check codeyx tests   # lint 门禁
 ```
 

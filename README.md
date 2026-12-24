@@ -9,8 +9,7 @@ with a five-tier permission model keeping every action accountable.
 
 [![CI](https://github.com/EthyleneC2H4/CodeYX/actions/workflows/test.yml/badge.svg)](https://github.com/EthyleneC2H4/CodeYX/actions/workflows/test.yml)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-647%20passing-brightgreen.svg)](#running-tests)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](#-license)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Code style: ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](pyproject.toml)
 
 **English** · [简体中文](README.zh-CN.md)
@@ -19,12 +18,9 @@ with a five-tier permission model keeping every action accountable.
 
 ---
 
-## Why CodeYX?
+## From plan to patch
 
-Most AI coding assistants are hosted services or thin wrappers around proprietary stacks.
-CodeYX is a **from-scratch, fully local agent runtime**: the ReAct loop, tool scheduler,
-permission engine, context compressor, memory system, and multi-agent orchestration are
-all implemented directly on `asyncio` — no framework lock-in, every layer inspectable.
+This terminal example shows a proposed change and the decision to run it.
 
 ```text
 ❯ /plan Add JWT auth to the API
@@ -36,6 +32,10 @@ all implemented directly on `asyncio` — no framework lock-in, every layer insp
   ✻ Editing src/api/routes.py … ✓
   ✻ Bash: pytest tests/auth -q … 24 passed
 ```
+
+For example, ask CodeYX to edit `src/api/routes.py`. With no overriding rules, `default` asks before writing. In `plan` mode the agent can inspect the source file but cannot directly edit it. The example switches to execution before writing. See the [permission modes](codeyx/permissions/modes.py) and [check order](codeyx/permissions/checker.py).
+
+CodeYX implements tool scheduling, permission checks, context compression and multi-agent coordination in Python with `asyncio`.
 
 ## ✨ Features
 
@@ -114,7 +114,7 @@ Full schema: [`config.example.yaml`](config.example.yaml)
 ### Running tests
 
 ```bash
-uv run pytest                    # full suite — 647 tests
+uv run pytest
 uv run ruff check codeyx tests   # lint gate
 ```
 
