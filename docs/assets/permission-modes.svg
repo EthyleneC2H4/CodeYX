@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="278" viewBox="0 0 880 278" role="img" aria-labelledby="title desc">
+<title id="title">Default and plan permission modes</title>
+<desc id="desc">Base permission decisions before per-tool exceptions. Reading is allowed in both modes. Default asks before writes and commands. Plan denies both.</desc>
+<rect x="0" y="0" width="880" height="278" rx="16" fill="#101925"/>
+<text x="28" y="41" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#F2F7FF">CodeYX</text>
+<text x="850" y="40" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" text-anchor="end" fill="#B0C1D3">Base permission matrix</text>
+<line x1="28" y1="61" x2="852" y2="61" stroke="#344358" stroke-width="1"/>
+<text x="29" y="95" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#B0C1D3">Tool request</text>
+<text x="533" y="95" font-family="Menlo,Consolas,monospace" font-size="18" font-weight="500" text-anchor="middle" fill="#B0C1D3">default</text>
+<text x="738" y="95" font-family="Menlo,Consolas,monospace" font-size="18" font-weight="500" text-anchor="middle" fill="#B0C1D3">plan</text>
+<text x="29" y="137" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#F2F7FF">Read</text>
+<text x="124" y="137" font-family="Menlo,Consolas,monospace" font-size="19" font-weight="400" text-anchor="start" fill="#B9D8FE">routes.py</text>
+<text x="533" y="137" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#58DFCA">Allow</text>
+<text x="738" y="137" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#58DFCA">Allow</text>
+<line x1="28" y1="156" x2="852" y2="156" stroke="#344358" stroke-width="1"/>
+<text x="29" y="188" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#F2F7FF">Edit</text>
+<text x="124" y="188" font-family="Menlo,Consolas,monospace" font-size="19" font-weight="400" text-anchor="start" fill="#B9D8FE">routes.py</text>
+<text x="533" y="188" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FFD592">Ask first</text>
+<text x="738" y="188" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FDA4AD">Deny</text>
+<line x1="28" y1="207" x2="852" y2="207" stroke="#344358" stroke-width="1"/>
+<text x="29" y="239" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#F2F7FF">Run</text>
+<text x="124" y="239" font-family="Menlo,Consolas,monospace" font-size="19" font-weight="400" text-anchor="start" fill="#B9D8FE">pytest -q</text>
+<text x="533" y="239" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FFD592">Ask first</text>
+<text x="738" y="239" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#FDA4AD">Deny</text>
+<line x1="412" y1="80" x2="412" y2="250" stroke="#344358" stroke-width="1"/>
+</svg>
